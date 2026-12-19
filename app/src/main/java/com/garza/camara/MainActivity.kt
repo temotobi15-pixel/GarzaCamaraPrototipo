@@ -120,7 +120,7 @@ fun candidatosPeso(textos: List<String>): List<Double> {
     for (texto in textos) {
         // Confusiones tipicas del OCR en displays: O->0, l/I->1
         val limpio = texto.replace('O', '0').replace('o', '0')
-            .replace('l', '1').replace('I', '1').replace(' ', "")
+            .replace('l', '1').replace('I', '1').replace(" ", "")
         // Peso con 3 decimales: 0.218 / 1,250
         Regex("""(\d{1,2})[.,](\d{3})(?!\d)""").findAll(limpio).forEach {
             val v = "${it.groupValues[1]}.${it.groupValues[2]}".toDoubleOrNull()
