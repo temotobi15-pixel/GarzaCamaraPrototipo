@@ -1,0 +1,28 @@
+GARZA CAMARA - PROTOTIPO LOCAL (separado del ERP, no se mezcla)
+
+Que hace: apunta la camara del celular a la bascula Rhino BAR-6X con el
+producto encima (se pesa antes de envolver), captura, lee el peso con OCR,
+sugiere el producto y calcula el total con el precio del catalogo local.
+El precio de la bascula se ignora siempre.
+Al confirmar, guarda la foto etiquetada en el celular (dataset) para
+entrenar despues un modelo propio de Garza.
+
+Limites honestos:
+- El clasificador es generico (ML Kit): reconoce aguacate, cebolla, limon,
+  tortilla en general; NO distingue sope/gordita/larga/tortilla normal.
+  Por eso siempre confirma o corrige con un toque, y cada confirmacion
+  alimenta el dataset.
+- El OCR del display verde de 7 segmentos puede fallar con reflejos;
+  por eso el peso se puede tocar y corregir, y hay candidatos tocables.
+
+Instalacion (repo separado, una sola vez):
+1. En GitHub crea un repo nuevo llamado GarzaCamaraPrototipo.
+2. Extrae el ZIP en Descargas y en Termux:
+   cp -r ~/storage/downloads/garza-camara-prototipo/. ~/GarzaCamaraPrototipo/
+   cd ~/GarzaCamaraPrototipo
+   git init -b main
+   git add -A
+   git commit -m "Prototipo camara Garza"
+   git remote add origin https://github.com/temotobi15-pixel/GarzaCamaraPrototipo.git
+   git push -u origin main
+3. En Actions descarga el artefacto garza-camara-apk e instalalo en tu celular.
